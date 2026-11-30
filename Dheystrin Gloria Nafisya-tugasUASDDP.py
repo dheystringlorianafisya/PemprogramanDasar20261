@@ -1,8 +1,6 @@
-# -*- coding: utf-8 -*-
 """
 PROGRAM TOKO BUKU MOONKNIGHT
 """
-
 # ============================== KONSTANTA ====================================
 KAPASITAS = 8            # jumlah maksimum buku
 PANJANG_JUDUL = 28       # panjang char array judul
@@ -396,7 +394,7 @@ def main():
         elif label == "KELUAR":
             label = "SELESAI"
 
-    print("\nTerima kasih telah berbelanja di Pustaka Ceria. Sampai jumpa!")
+    print("\nTerima kasih telah berbelanja di Toko Buku MOONKNIGHT. Sampai jumpa!")
 
 if __name__ == "__main__":
     main()
