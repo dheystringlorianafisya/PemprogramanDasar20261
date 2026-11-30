@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 PROGRAM TOKO BUKU MOONKNIGHT
 """
@@ -57,6 +56,9 @@ def bandingkan(a, b):
 # ============================ BANTUAN TIPE DATA ==============================
 def rupiah_ke_sen(nilai_float):
     """Cast eksplisit float -> int dengan round() agar presisi aman."""
+    # Casting IMPLISIT: 100 (int) otomatis dinaikkan menjadi float
+    # saat dikali nilai_float, hasilnya bertipe float.
+    # Casting EKSPLISIT: int(round(...)) mengubah float menjadi int.
     return int(round(nilai_float * 100))
 
 def format_rupiah(sen):
@@ -255,7 +257,7 @@ def bayar(keranjang, jml, kode, judul, stok, flag, riwayat, jml_riwayat):
     print(f"{'TOTAL BAYAR':<20}{format_rupiah(grand):>20}")
     garis()
 
-    while True:                                      # do-while pembayaran
+    while True:                                      # pengganti do-while pembayaran
         uang = baca_int("Uang dibayar (Rp, 0 = batal): ", 0, 10 ** 12)
         if uang == 0:
             print("  Pembayaran dibatalkan.")
@@ -314,7 +316,7 @@ def isi_data_awal(kode, judul, harga, stok, flag):
 
 def tampil_menu(jml):
     garis("=")
-    print(f"{'TOKO BUKU PUSTAKA CERIA':^{LEBAR}}")
+    print(f"{'TOKO BUKU MOONKNIGHT':^{LEBAR}}")
     garis("=")
     menu = ["Lihat daftar buku", "Pilih buku yang dibeli",
             f"Lihat keranjang ({jml} item)", "Hapus keranjang",
@@ -341,8 +343,7 @@ def main():
     jml = 0
     jml_riwayat = 0
 
-    # Kontrol alur berbasis label (pengganti goto, terkendali)
-    label = "MENU"
+    label = "MENU"      # pengganti goto/label: `label` menentukan "lompatan" ke blok berikutnya
     while label != "SELESAI":
         if label == "MENU":
             tampil_menu(jml)
@@ -396,7 +397,7 @@ def main():
         elif label == "KELUAR":
             label = "SELESAI"
 
-    print("\nTerima kasih telah berbelanja di Pustaka Ceria. Sampai jumpa!")
+    print("\nTerima kasih telah berbelanja di Toko Buku MOONKNIGHT. Sampai jumpa!")
 
 if __name__ == "__main__":
     main()
